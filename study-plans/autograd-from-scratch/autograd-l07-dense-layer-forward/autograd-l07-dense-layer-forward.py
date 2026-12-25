@@ -4,19 +4,30 @@ def dense_layer_forward(inputs: torch.Tensor, weight_matrix: torch.Tensor, biase
     """
     Returns an output vector in neuron order, preserving input dtype and device.
     """
-    m, n = weight_matrix.shape
+##my approach works completely fine
+# m, n = weight_matrix.shape
 
-    output = torch.zeros(m, dtype=inputs.dtype, device=inputs.device)
+    # output = torch.zeros(m, dtype=inputs.dtype, device=inputs.device)
 
-    for hid in range(m):
-        weighted_sum = 0
+    # for hid in range(m):
+    #     weighted_sum = 0
 
-        for inp in range(n):
-            weighted_sum += weight_matrix[hid][inp] * inputs[inp]
+    #     for inp in range(n):
+    #         weighted_sum += weight_matrix[hid][inp] * inputs[inp]
 
-        output[hid] = biases[hid] + weighted_sum
+    #     output[hid] = biases[hid] + weighted_sum
 
+    # if nonlinear:
+    #     return torch.tanh(output)
+    # else:
+    #     return output
+
+#optimal approach
+    a = torch.zeros(weight_matrix.shape[0], dtype = inputs.dtype, device = inputs.device)
+    for idx, weight in enumerate(weight_matrix):
+        a[idx] = torch.dot(weight, inputs) + biases[idx]
+        
     if nonlinear:
-        return torch.tanh(output)
-    else:
-        return output
+        a = torch.tanh(a)
+
+    return a
